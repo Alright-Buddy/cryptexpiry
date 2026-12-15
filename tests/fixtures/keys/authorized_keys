@@ -1,0 +1,3 @@
+# team keys
+no-port-forwarding,command="/bin/backup" ecdsa-sha2-nistp256 AAAAE2VjZHNhLXNoYTItbmlzdHAyNTYAAAAIbmlzdHAyNTYAAABBBKTVk/G1Q5OuR9DlYFqFAV1XsexXPBgfTpVvrdzk0/COTJMLovlgb54f/gcsELvDB6woe/oUkpeyUbnzyWvji+0= backup@ci
+ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAAAgQChHOodZd7cHIG1ShZCxvnWXJdBuav9qb+NZBJn72QCN07If0XMAKTE6CqJoV7kM5jZaT3sB9rAs+wpCo8k1OdhNu1mcpyC3JX0vmIsF1yRLeZmXRugU1/dpSYvBFjbHSZbKOLGJSR6S0bXjlVQcDedRSNcDzb937hTbvmt8v0bJQ== old@server

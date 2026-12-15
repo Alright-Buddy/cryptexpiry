@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "dependencies": {
+    "net8.0": {
+      "BouncyCastle.Cryptography": {
+        "type": "Direct",
+        "requested": "[2.4.0, )",
+        "resolved": "2.4.0",
+        "contentHash": "SwXsAV3sMvAU/Nn31pbjhWurYSjJ+/giI/0n6tCrYoupEK34iIHCuk3STAd9fx8yudM85KkLSVdn951vTng/vQ=="
+      },
+      "Microsoft.AspNetCore.Authentication.JwtBearer": {
+        "type": "Direct",
+        "requested": "[8.0.6, )",
+        "resolved": "8.0.6",
+        "contentHash": "Kz3OKMm9vT/4gKqP1JWyH9gpb7oy4YTjnCtYHVEYbwi6ZbnyJXlmS1v9WBqnqY4zVKQ5ZYAPPI+yi2wJiM1w0w==",
+        "dependencies": {
+          "Microsoft.IdentityModel.Protocols.OpenIdConnect": "7.1.2"
+        }
+      },
+      "NBitcoin": {
+        "type": "Direct",
+        "requested": "[7.0.37, )",
+        "resolved": "7.0.37",
+        "contentHash": "q1n5dDhCiV0MytLzHqDukn7BXvRStpVRLCcLsD6vgo+aq2Phs5qp0tJ7NmJqYDtyLdmVnFfg0mBRyMIy7r+R4Q=="
+      },
+      "Microsoft.IdentityModel.Protocols.OpenIdConnect": {
+        "type": "Transitive",
+        "resolved": "7.1.2",
+        "contentHash": "5Kc0F7oDtMdmvD3PwDsDaW+jrA5fYd2r/Op3+V1u8iIJm/JzLIBtZsbbV7jY0ySB+0f1JdQHeZvvCnrtX6OyfA==",
+        "dependencies": {
+          "System.IdentityModel.Tokens.Jwt": "7.1.2"
+        }
+      },
+      "System.IdentityModel.Tokens.Jwt": {
+        "type": "Transitive",
+        "resolved": "7.1.2",
+        "contentHash": "Thhbe1peAmtSBFaV/ohtykXiZSOkx59Da44hvtWfIMFofDA3M3LaVyjstACf2rKGn4dEDR2cUpRAZ0Xs/zB+7Q=="
+      }
+    }
+  }
+}

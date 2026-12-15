@@ -1,0 +1,19 @@
+# Use cryptexpiry with pre-commit (https://pre-commit.com). In your repo's
+# .pre-commit-config.yaml:
+#
+#   - repo: https://github.com/Alright-Buddy/cryptexpiry
+#     rev: v1.0.0
+#     hooks:
+#       - id: cryptexpiry
+#
+# It scans the whole repository (lock files need their manifests next to them),
+# so it ignores the list of changed files.
+- id: cryptexpiry
+  name: cryptexpiry (quantum-vulnerable crypto)
+  description: Find quantum-vulnerable cryptography in code and dependencies.
+  entry: cryptexpiry
+  language: python
+  pass_filenames: false
+  always_run: true
+  args: [".", "--skip-dev", "--fail-on", "high", "--no-color"]
+  minimum_pre_commit_version: "3.0.0"

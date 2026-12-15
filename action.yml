@@ -1,0 +1,51 @@
+# Use cryptexpiry as a GitHub Action in another repository:
+#
+#   - uses: actions/checkout@v4
+#   - uses: Alright-Buddy/cryptexpiry@v1.0.0
+#     with:
+#       args: "--skip-dev --fail-on high"
+#       sarif: cryptexpiry.sarif        # optional: also write SARIF for code scanning
+#
+name: cryptexpiry
+description: Find quantum-vulnerable cryptography in your code and dependencies.
+branding:
+  icon: shield
+  color: purple
+
+inputs:
+  path:
+    description: Folder or file to scan.
+    default: "."
+  args:
+    description: Extra command line options, e.g. "--skip-dev --fail-on high".
+    default: "--fail-on high"
+  sarif:
+    description: If set, also write a SARIF report to this file (for upload-sarif).
+    default: ""
+
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-python@v5
+      with:
+        python-version: "3.12"
+    - name: Install cryptexpiry from this action's own checkout
+      shell: bash
+      run: pip install --quiet "$GITHUB_ACTION_PATH"
+    # Inputs are passed through environment variables, never pasted into the
+    # script, so a crafted input can't inject shell commands.
+    - name: Write SARIF
+      if: inputs.sarif != ''
+      shell: bash
+      env:
+        SCAN_PATH: ${{ inputs.path }}
+        SARIF_FILE: ${{ inputs.sarif }}
+      run: cryptexpiry --format sarif --output "$SARIF_FILE" --no-color -- "$SCAN_PATH"
+    - name: Scan
+      shell: bash
+      env:
+        SCAN_PATH: ${{ inputs.path }}
+        SCAN_ARGS: ${{ inputs.args }}
+      run: |
+        read -r -a extra <<< "$SCAN_ARGS"
+        cryptexpiry "${extra[@]}" --no-color -- "$SCAN_PATH"  # "--": a path is never an option

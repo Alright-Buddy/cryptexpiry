@@ -1,0 +1,11 @@
+github.com/btcsuite/btcd/btcec/v2 v2.3.4 h1:3EJjcN70HCu/mwqlUsGK8GcNVyLVxFDlWurTXGPFfiQ=
+github.com/btcsuite/btcd/btcec/v2 v2.3.4/go.mod h1:zYzJ8etWJQIv1Ogk7OzpWjowwOaXbSvDRl2X3qAHBk0=
+github.com/cloudflare/circl v1.3.7/go.mod h1:sRTcRWXGLrKw6yIGJ+l7amYJFfAXbZG0kBSc8r4zxgA=
+github.com/decred/dcrd/dcrec/secp256k1/v4 v4.0.0 h1:4oC6DKaZpCRoIqTsS4yaSyAUe5TkqB1aKfQ1XvSzxxc=
+github.com/decred/dcrd/dcrec/secp256k1/v4 v4.0.0/go.mod h1:J8U3kyoGa2E1gtdGxNsg7VuMbtNSpgP4ijG2LO9sKhA=
+github.com/decred/dcrd/dcrec/secp256k1/v4 v4.0.1 h1:YLtO71vCjJRCBcrPMtQ9nqBsqpA1m5sE92cU+pd5Mcc=
+github.com/decred/dcrd/dcrec/secp256k1/v4 v4.0.1/go.mod h1:hyedUtir6IdtD/7lIxGeCxkaw7y45JueMRL4DIyJDKs=
+github.com/golang-jwt/jwt/v5 v5.2.1 h1:OuVbFODueb089Lh128TAcimifWaLhJwVflnrgM17wHk=
+github.com/golang-jwt/jwt/v5 v5.2.1/go.mod h1:pqrtFR0X4osieyHYxtmOUWsAWrfe1Q5UVIyoH402zdk=
+golang.org/x/crypto v0.18.0 h1:PGVlW0xEltQnzFZ55hkuX5+KLyrXYRHld+8i9z+TxfE=
+golang.org/x/crypto v0.18.0/go.mod h1:R0j02AL6hcrFOiy9T4FYJyuQPXuMTyxEuoRDmmEOz+I=

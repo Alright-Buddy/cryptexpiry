@@ -1,0 +1,21 @@
+name: Missed crypto
+description: cryptexpiry didn't report a crypto library, API or key it should have.
+labels: [missed-crypto]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What it missed
+      description: A library (name and ecosystem), an API call, or a file format. A short code example helps most.
+    validations:
+      required: true
+  - type: textarea
+    id: algorithm
+    attributes:
+      label: Which algorithm it uses
+      description: For example "RSA and ECDSA", with a link to the docs if you have one.
+  - type: input
+    id: version
+    attributes:
+      label: cryptexpiry version
+      placeholder: "cryptexpiry --version"

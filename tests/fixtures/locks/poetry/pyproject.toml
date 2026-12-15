@@ -1,0 +1,8 @@
+[project]
+name = "pydemo"
+version = "0.1.0"
+requires-python = ">=3.10"
+dependencies = ["python-jose==3.3.0", "requests"]
+
+[project.optional-dependencies]
+web = ["paramiko"]

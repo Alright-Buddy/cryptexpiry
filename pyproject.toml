@@ -1,0 +1,42 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cryptexpiry"
+version = "1.0.0"
+description = "Find quantum-vulnerable cryptography in your code and dependencies, with a migration hint for each hit."
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+license-files = ["LICENSE"]
+dependencies = []
+keywords = ["post-quantum", "cryptography", "security", "scanner", "pqc", "cbom"]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Topic :: Security :: Cryptography",
+    "Topic :: Software Development :: Quality Assurance",
+]
+
+[project.urls]
+Homepage = "https://github.com/Alright-Buddy/cryptexpiry"
+Issues = "https://github.com/Alright-Buddy/cryptexpiry/issues"
+Changelog = "https://github.com/Alright-Buddy/cryptexpiry/blob/main/CHANGELOG.md"
+Security = "https://github.com/Alright-Buddy/cryptexpiry/blob/main/SECURITY.md"
+
+[project.optional-dependencies]
+# Only needed to run the CBOM schema test; cryptexpiry itself has no dependencies.
+dev = ["cyclonedx-python-lib[json-validation]>=8", "hypothesis>=6.100"]
+
+[project.scripts]
+cryptexpiry = "cryptexpiry.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

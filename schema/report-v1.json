@@ -1,0 +1,106 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/Alright-Buddy/cryptexpiry/main/schema/report-v1.json",
+  "title": "cryptexpiry JSON report, format version 1",
+  "description": "Output of `cryptexpiry --format json`. Within format version 1, fields are only added, never renamed, removed or given another meaning. Readers should ignore fields they don't know.",
+  "type": "object",
+  "required": ["format", "format_version", "tool", "version", "summary", "findings"],
+  "properties": {
+    "$schema": {"type": "string"},
+    "format": {"const": "cryptexpiry-report"},
+    "format_version": {"const": 1},
+    "tool": {"const": "cryptexpiry"},
+    "version": {"type": "string", "description": "The cryptexpiry version that wrote the report."},
+    "summary": {"$ref": "#/$defs/summary"},
+    "findings": {"type": "array", "items": {"$ref": "#/$defs/finding"}}
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "severity": {"enum": ["info", "low", "medium", "high", "critical"]},
+    "category": {
+      "enum": ["quantum-broken", "quantum-weakened", "classical-weak", "review", "pq-ready",
+               "policy", "secret"]
+    },
+    "summary": {
+      "type": "object",
+      "required": ["files_scanned", "files_skipped", "by_severity", "by_category",
+                   "pq_ready_mentions", "indirect", "dev_only", "verdict", "config", "policy",
+                   "baseline"],
+      "properties": {
+        "files_scanned": {"type": "integer", "minimum": 0},
+        "files_skipped": {"type": "integer", "minimum": 0},
+        "by_severity": {
+          "description": "Findings per severity, quantum-safe ones (pq-ready) not counted.",
+          "type": "object",
+          "properties": {
+            "critical": {"type": "integer"}, "high": {"type": "integer"},
+            "medium": {"type": "integer"}, "low": {"type": "integer"},
+            "info": {"type": "integer"}
+          },
+          "required": ["critical", "high", "medium", "low", "info"],
+          "additionalProperties": false
+        },
+        "by_category": {
+          "type": "object",
+          "propertyNames": {"$ref": "#/$defs/category"},
+          "additionalProperties": {"type": "integer"}
+        },
+        "pq_ready_mentions": {"type": "integer", "minimum": 0},
+        "indirect": {"type": "integer", "minimum": 0},
+        "dev_only": {"type": "integer", "minimum": 0},
+        "verdict": {"type": "string", "description": "A sentence for people. Its wording may change: don't parse it."},
+        "config": {"type": ["string", "null"], "description": "The config file used, if any."},
+        "policy": {
+          "type": ["object", "null"],
+          "required": ["id", "name", "as_of", "milestones"],
+          "properties": {
+            "id": {"type": "string"}, "name": {"type": "string"}, "as_of": {"type": "string"},
+            "milestones": {"type": "array", "items": {"type": "string"}}
+          },
+          "additionalProperties": false
+        },
+        "baseline": {
+          "type": ["object", "null"],
+          "description": "Present when --baseline was used."
+        }
+      },
+      "additionalProperties": false
+    },
+    "finding": {
+      "type": "object",
+      "required": ["rule_id", "title", "severity", "category", "meaning", "path", "line",
+                   "column", "snippet", "context", "source", "why", "fix", "policy_note",
+                   "fingerprint", "ecosystem", "package", "version", "indirect", "dev",
+                   "chain", "chain_versions", "details"],
+      "properties": {
+        "rule_id": {"type": "string", "description": "PQ001..., or a custom rule id from the config."},
+        "title": {"type": "string"},
+        "severity": {"$ref": "#/$defs/severity"},
+        "category": {"$ref": "#/$defs/category"},
+        "meaning": {"type": "string", "description": "The category in one plain sentence."},
+        "path": {"type": "string", "description": "As given on the command line. Inside a container image: image.tar:/path/in/image. Control characters are shown as escapes like \\x1b."},
+        "line": {"type": "integer", "minimum": 1},
+        "column": {"type": "integer", "minimum": 1},
+        "snippet": {"type": "string", "description": "The line, trimmed; secret-looking values are hidden."},
+        "context": {"enum": ["code", "comment", "docs"], "description": "Where the match is. Mentions in comments and docs are reported as info by default."},
+        "source": {"enum": ["code", "manifest", "lockfile", "key", "installed"], "description": "What produced the finding: code rules, a manifest, a lock file, a key or certificate, or a package installed in a container image."},
+        "why": {"type": "string"},
+        "fix": {"type": "string"},
+        "policy_note": {"type": "string", "description": "What the selected policy says, or empty."},
+        "fingerprint": {"type": "string", "description": "Stable id used by baselines: same finding, same fingerprint, even when lines move."},
+        "ecosystem": {"type": "string", "description": "For dependencies: pypi, npm, cargo, go, maven, nuget, composer, gem, deb, apk. Empty otherwise."},
+        "package": {"type": "string", "description": "Normalized package name, or empty."},
+        "version": {"type": "string", "description": "Package version when known, or empty."},
+        "indirect": {"type": "boolean", "description": "Pulled in by another dependency rather than declared directly."},
+        "dev": {"type": "boolean", "description": "Only used by tests, linters or builds: doesn't ship."},
+        "chain": {"type": "array", "items": {"type": "string"}, "description": "From your direct dependency down to this one."},
+        "chain_versions": {"type": "array", "items": {"type": "string"}},
+        "details": {
+          "type": "object",
+          "description": "For keys and certificates: kind, algorithm, size, subject, issuer, not_before, not_after, signature_algorithm, sha256. Never key material. Empty otherwise."
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}
