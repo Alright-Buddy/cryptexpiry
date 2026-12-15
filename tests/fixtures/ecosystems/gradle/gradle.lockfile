@@ -1,0 +1,10 @@
+# This is a Gradle generated file for dependency locking.
+# Manual edits can break the build and are not advised.
+# This file is expected to be part of source control.
+com.github.stephenc.jcip:jcip-annotations:1.0-1=compileClasspath,runtimeClasspath
+com.google.crypto.tink:tink:1.13.0=compileClasspath,runtimeClasspath
+com.nimbusds:nimbus-jose-jwt:9.40=compileClasspath,runtimeClasspath
+net.i2p.crypto:eddsa:0.3.0=testCompileClasspath,testRuntimeClasspath
+org.bouncycastle:bcprov-jdk18on:1.78.1=compileClasspath,runtimeClasspath
+org.slf4j:slf4j-api:2.0.13=compileClasspath,runtimeClasspath
+empty=annotationProcessor

@@ -1,0 +1,9 @@
+[versions]
+nimbus = "9.40"
+
+[libraries]
+nimbus-jose = { module = "com.nimbusds:nimbus-jose-jwt", version.ref = "nimbus" }
+slf4j = "org.slf4j:slf4j-api:2.0.13"
+
+[plugins]
+kotlin = { id = "org.jetbrains.kotlin.jvm", version = "2.0.0" }

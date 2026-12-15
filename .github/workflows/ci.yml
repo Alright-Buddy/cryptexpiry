@@ -1,0 +1,25 @@
+# CI for the cryptexpiry repo itself: tests on every supported Python version,
+# including the CBOM check against the official CycloneDX 1.6 schema.
+name: ci
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.11", "3.12", "3.13", "3.14"]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false  # don't leave a token in .git/config for later steps
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - run: pip install ".[dev]"
+      - run: python -m unittest discover -v tests
+      - name: Self-scan must stay clean
+        run: cryptexpiry . --fail-on low

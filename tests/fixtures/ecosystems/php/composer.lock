@@ -1,0 +1,57 @@
+{
+    "_readme": [
+        "This file locks the dependencies of your project to a known state",
+        "This file is @generated automatically"
+    ],
+    "content-hash": "0f3c4b6e1f1e3a3e3c3a2b1a0f9e8d7c",
+    "packages": [
+        {
+            "name": "firebase/php-jwt",
+            "version": "v6.10.1",
+            "require": {
+                "php": "^8.0"
+            },
+            "type": "library"
+        },
+        {
+            "name": "lcobucci/jwt",
+            "version": "5.3.0",
+            "require": {
+                "ext-openssl": "*",
+                "php": "~8.1.0 || ~8.2.0 || ~8.3.0",
+                "psr/clock": "^1.0"
+            },
+            "type": "library"
+        },
+        {
+            "name": "psr/clock",
+            "version": "1.0.0",
+            "require": {
+                "php": "^7.0 || ^8.0"
+            },
+            "type": "library"
+        }
+    ],
+    "packages-dev": [
+        {
+            "name": "paragonie/constant_time_encoding",
+            "version": "v3.0.0",
+            "require": {
+                "php": "^8"
+            },
+            "type": "library"
+        },
+        {
+            "name": "phpseclib/phpseclib",
+            "version": "3.0.42",
+            "require": {
+                "paragonie/constant_time_encoding": "^1|^2|^3",
+                "php": ">=5.6.1"
+            },
+            "type": "library"
+        }
+    ],
+    "aliases": [],
+    "minimum-stability": "stable",
+    "plugin-api-version": "2.6.0"
+}

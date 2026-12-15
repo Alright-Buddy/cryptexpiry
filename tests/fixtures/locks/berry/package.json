@@ -1,0 +1,11 @@
+{
+  "name": "npmdemo",
+  "version": "1.0.0",
+  "dependencies": {
+    "@ethersproject/signing-key": "5.7.0",
+    "left-pad": "1.3.0"
+  },
+  "devDependencies": {
+    "jsonwebtoken": "9.0.2"
+  }
+}

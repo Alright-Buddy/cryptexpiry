@@ -1,0 +1,25 @@
+{
+  "keys": [
+    {
+      "kty": "RSA",
+      "kid": "signing-2026",
+      "use": "sig",
+      "alg": "RS256",
+      "n": "8URnExSAZGWg8EuPMuyvyLf8qZXsfFsPL-VyXFljgNuDdWHWQ9cyIaON0NLAOeB0CEinNnRwYhvuV2Hxw2W5rQtRMZSOuHKiQrRaYTqpWLb41_SEFvA1_oWc38KkgRCPzJgxrrmt_WUWnVxTpc1zGPflbPwIxn_CV_tOgHuxWfM0xtKMNlcYD9H5MUVfdKwcbeoyLt305xrBOZLI0Yu3jycmRxBYNC5TCs1N1pWo3WgZDgWs_phABMWKDjxNwXKfAo3Drl0mWxSe_wYgoeM8iD7CHQ-zlj3rJOIj9-f-gLDM-4EUREALzgWmiI14LfwQ6y6XwVfnXarnikpPDFMQMQ",
+      "e": "AQAB"
+    },
+    {
+      "kty": "EC",
+      "kid": "ec-1",
+      "crv": "P-256",
+      "x": "pNWT8bVDk65H0OVgWoUBXVex7Fc8GB9OlW-t3OTT8I4",
+      "y": "TJMLovlgb54f_gcsELvDB6woe_oUkpeyUbnzyWvji-0"
+    },
+    {
+      "kty": "OKP",
+      "kid": "ed-1",
+      "crv": "Ed25519",
+      "x": "11qYAYKxCrfVS_7TyWQHOg7hcvPapiMlrwIaaPcHURo"
+    }
+  ]
+}

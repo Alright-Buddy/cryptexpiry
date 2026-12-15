@@ -1,0 +1,5 @@
+# cryptexpiry's own source, docs and tests name the algorithms on purpose
+src/cryptexpiry/
+tests/
+README.md
+.github/ISSUE_TEMPLATE/

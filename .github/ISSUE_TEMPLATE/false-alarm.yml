@@ -1,0 +1,32 @@
+name: False alarm
+description: cryptexpiry reported something that isn't crypto, or isn't what it says.
+labels: [false-alarm]
+body:
+  - type: markdown
+    attributes:
+      value: Thanks! Please don't paste secrets, keys or private code; a made-up line that triggers the same finding is perfect.
+  - type: input
+    id: finding
+    attributes:
+      label: The finding
+      description: Rule id and title, as shown in the report.
+      placeholder: "PQ002 Elliptic-curve crypto (ECDSA/ECDH/NIST curves)"
+    validations:
+      required: true
+  - type: textarea
+    id: line
+    attributes:
+      label: The line that triggered it
+      description: And the file type (for example `.kt` or `pom.xml`).
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why it's wrong
+  - type: input
+    id: version
+    attributes:
+      label: cryptexpiry version
+      placeholder: "cryptexpiry --version"

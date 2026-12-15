@@ -1,0 +1,55 @@
+# Publishes to PyPI when you publish a GitHub release (tag like v0.6.0).
+# Uses PyPI "trusted publishing": no API token is stored anywhere. One-time setup
+# on pypi.org is described in RELEASING.md.
+name: release
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false  # don't leave a token in .git/config for later steps
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Test before publishing
+        run: |
+          pip install ".[dev]"
+          python -m unittest discover tests
+      - name: Tag must match the version in pyproject.toml
+        env:
+          TAG: ${{ github.event.release.tag_name }}
+        run: |
+          version=$(python -c "import tomllib; print(tomllib.load(open('pyproject.toml','rb'))['project']['version'])")
+          if [ "v$version" != "$TAG" ]; then
+            echo "Release tag $TAG does not match pyproject version v$version" >&2
+            exit 1
+          fi
+      - name: Build
+        run: |
+          pip install build
+          python -m build
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dist
+          path: dist/
+
+  publish:
+    needs: build
+    runs-on: ubuntu-latest
+    environment: pypi
+    permissions:
+      id-token: write  # lets PyPI verify this workflow; nothing else is granted
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: dist
+          path: dist/
+      - uses: pypa/gh-action-pypi-publish@release/v1

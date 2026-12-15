@@ -1,0 +1,25 @@
+# Copy to .github/workflows/cryptexpiry.yml in your own repo.
+# Findings show up in GitHub code scanning, and the job fails on anything
+# rated high or above that ships to users (dev-only dependencies are skipped).
+name: cryptexpiry
+on: [push, pull_request]
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      security-events: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: Alright-Buddy/cryptexpiry@v1.0.0
+        with:
+          args: "--skip-dev --fail-on high"
+          sarif: cryptexpiry.sarif
+      - uses: github/codeql-action/upload-sarif@v3
+        if: always()  # upload the report even when the scan step failed the job
+        with:
+          sarif_file: cryptexpiry.sarif
+
+# Without the action: `pip install cryptexpiry`, then run
+# `cryptexpiry . --format sarif --output cryptexpiry.sarif` yourself.

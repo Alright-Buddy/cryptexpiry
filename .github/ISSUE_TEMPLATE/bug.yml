@@ -1,0 +1,21 @@
+name: Bug
+description: cryptexpiry crashed, hung, or did something unexpected.
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: The command you ran, and the output or error.
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected
+  - type: input
+    id: version
+    attributes:
+      label: cryptexpiry and Python version
+      placeholder: "cryptexpiry --version; python --version"
