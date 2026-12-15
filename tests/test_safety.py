@@ -327,6 +327,16 @@ class InjectionMatrixTests(unittest.TestCase):
             json.loads(outputs[fmt])
 
 
+class BuildLeftoverTests(unittest.TestCase):
+    def test_egg_info_folder_is_skipped(self):
+        # pip leaves src/<name>.egg-info/PKG-INFO behind: a copy of the README.
+        root = tempfile.mkdtemp()
+        write(root, "src/demo.egg-info/PKG-INFO", "Uses RSA and ECDSA.\n")
+        write(root, "app.py", "k = RSA\n")
+        found = sorted(os.path.basename(f.path) for f in scan_paths([root]).findings)
+        self.assertEqual(found, ["app.py"])
+
+
 class StartupTests(unittest.TestCase):
     """`python -m cryptexpiry` run inside the scanned folder must not import its files."""
 

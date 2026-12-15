@@ -24,6 +24,7 @@ SKIP_DIRS = {
     ".pytest_cache", ".tox", "site-packages", ".idea", ".vscode",
     ".hypothesis", ".ruff_cache", ".nox", ".eggs", ".gradle", ".terraform",
 }
+SKIP_DIR_SUFFIXES = (".egg-info",)  # build metadata: a copy of the README, not code
 
 SKIP_EXTS = {
     "png", "jpg", "jpeg", "gif", "webp", "bmp", "ico", "svg", "psd", "kra",
@@ -728,7 +729,7 @@ def scan_paths(paths: Sequence[str], excludes: Sequence[str] = (),
             for name in sorted(dirnames):
                 rel = name if rel_dir == "." else os.path.join(rel_dir, name)
                 rel_posix = rel.replace(os.sep, "/")
-                if (name in SKIP_DIRS or _is_excluded(rel_posix, name, patterns)
+                if (name in SKIP_DIRS or name.endswith(SKIP_DIR_SUFFIXES) or _is_excluded(rel_posix, name, patterns)
                         or safeio.links_elsewhere(os.path.join(dirpath, name))
                         or excluded_by_config(os.path.join(dirpath, name), name)):
                     continue
