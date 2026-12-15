@@ -56,7 +56,7 @@ latest code, or `pip install .` in a checkout. No install needed at all:
 As a GitHub Action (see `examples/github-action.yml` for code-scanning upload):
 
 ```yaml
-- uses: actions/checkout@v4
+- uses: actions/checkout@v7
 - uses: Alright-Buddy/cryptexpiry@v1.0.0
   with:
     args: "--skip-dev --fail-on high"

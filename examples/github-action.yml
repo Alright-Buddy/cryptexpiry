@@ -11,7 +11,7 @@ jobs:
       contents: read
       security-events: write
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: Alright-Buddy/cryptexpiry@v1.0.0
         with:
           args: "--skip-dev --fail-on high"
